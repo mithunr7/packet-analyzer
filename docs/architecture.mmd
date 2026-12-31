@@ -1,0 +1,69 @@
+flowchart TD
+    subgraph Inputs["Traffic Sources (Metadata Only — No Payload Decryption)"]
+        LIVE["Live Network Traffic<br/>(Host Windows Interface)"]
+        PCAP["Offline PCAP / PCAPNG<br/>(Validation & Replay)"]
+    end
+
+    subgraph Pipeline["Analysis Pipeline"]
+        CAP["Packet Capture<br/>(TShark + Npcap, capture/packet_capture.py)"]
+        PARSE["Packet Parsing & DNS Cache<br/>(processing/packet_parser.py)"]
+        FLOW["Canonical Bidirectional Flow Tracking<br/>(processing/flow_tracker.py)"]
+        APP["Application Classification<br/>(detection/app_classifier.py + signatures.json)"]
+        CALL["Call Detection & QUIC Filtering<br/>(detection/call_detector.py)"]
+        SESS["Session Management & Metadata Extraction<br/>(sessions/session_manager.py, metadata/extractor.py)"]
+        DUR["Adaptive Media-Activity Duration Estimation<br/>(1s bins, single-pass median threshold)"]
+    end
+
+    subgraph Evidence["Detection Evidence (Measured & Inferred Signals)"]
+        E1["Application indicators / TLS SNI & DNS"]
+        E2["Packet size distribution"]
+        E3["Packet rate (pps)"]
+        E4["Bidirectional traffic behaviour"]
+        E5["Timing & activity patterns"]
+        E6["Flow vs. media activity duration"]
+    end
+
+    subgraph Outputs["Presentation & Export Outputs"]
+        UI["Streamlit Dashboard<br/>(app.py — live counters & results view)"]
+        JSON["JSON Report<br/>(output/detected_calls.json)"]
+        CSV["CSV Export<br/>(output/detected_calls.csv)"]
+    end
+
+    subgraph Stack["Technology Stack"]
+        ST1["Python 3.11+ (stdlib)"]
+        ST2["Wireshark / TShark"]
+        ST3["Npcap (Windows)"]
+        ST4["Streamlit"]
+        ST5["Scapy & pytest (testing)"]
+    end
+
+    LIVE --> CAP
+    PCAP --> CAP
+    CAP --> PARSE
+    PARSE --> FLOW
+    FLOW --> APP
+    APP --> CALL
+    CALL --> SESS
+    SESS --> DUR
+    DUR --> UI
+    DUR --> JSON
+    DUR --> CSV
+
+    E1 -.-> APP
+    E2 -.-> CALL
+    E3 -.-> CALL
+    E4 -.-> CALL
+    E5 -.-> CALL
+    E6 -.-> DUR
+
+    classDef source fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef proc fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+    classDef ev fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef out fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef tech fill:#F8FAFC,stroke:#64748B,stroke-width:1.2px,color:#1E293B
+
+    class LIVE,PCAP source
+    class CAP,PARSE,FLOW,APP,CALL,SESS,DUR proc
+    class E1,E2,E3,E4,E5,E6 ev
+    class UI,JSON,CSV out
+    class ST1,ST2,ST3,ST4,ST5 tech

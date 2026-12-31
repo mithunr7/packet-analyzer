@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "notes": [
+    "Domain signatures are based on publicly documented service domains and firewall allowlists.",
+    "No static IP ranges are hardcoded because these services operate over dynamic cloud/CDN infrastructure.",
+    "Shared infrastructure domains (such as fbcdn.net, googleapis.com, gstatic.com) are intentionally excluded from unique application attribution."
+  ],
+  "applications": {
+    "WhatsApp": {
+      "dedicated_domains": [
+        "whatsapp.com",
+        "whatsapp.net",
+        "wa.me",
+        "whatsapp.cc",
+        "whatsapp.info",
+        "whatsapp.org",
+        "whatsapp.tv",
+        "whatsappbrand.com"
+      ],
+      "voip_subdomains": [],
+      "supporting_ports": {
+        "udp": [3478],
+        "tcp": [5222]
+      },
+      "ip_ranges": [],
+      "notes": "Meta-owned messaging/calling service. Shares CDN infrastructure (e.g., fbcdn.net) with Facebook and Instagram; shared domains are not uniquely attributed to WhatsApp."
+    },
+    "Signal": {
+      "dedicated_domains": [
+        "signal.org",
+        "whispersystems.org",
+        "signal.art",
+        "signal.group",
+        "signal.link",
+        "signal.me",
+        "signal.tube"
+      ],
+      "voip_subdomains": [
+        "voip.signal.org"
+      ],
+      "supporting_ports": {
+        "udp": [3478],
+        "tcp": []
+      },
+      "ip_ranges": [],
+      "notes": "Signal Technology Foundation official allowlist covers *.signal.org (including *.voip.signal.org for calling); whispersystems.org is a legacy domain."
+    },
+    "Discord": {
+      "dedicated_domains": [
+        "discord.media",
+        "discord.gg",
+        "discord.com",
+        "discordapp.com",
+        "discordapp.net",
+        "discord.app"
+      ],
+      "voip_subdomains": [
+        "discord.media"
+      ],
+      "supporting_ports": {
+        "udp": [],
+        "tcp": []
+      },
+      "ip_ranges": [],
+      "notes": "Discord uses discord.media subdomains for voice/media servers and discord.com / discord.gg for signaling and invites."
+    },
+    "Instagram": {
+      "dedicated_domains": [
+        "instagram.com",
+        "cdninstagram.com",
+        "ig.me"
+      ],
+      "voip_subdomains": [],
+      "supporting_ports": {
+        "udp": [3478],
+        "tcp": []
+      },
+      "ip_ranges": [],
+      "notes": "Meta-owned platform. Shares Meta CDN/WebRTC infrastructure (e.g., fbcdn.net) with Facebook and WhatsApp; shared domains are not uniquely attributed to Instagram."
+    },
+    "Telegram": {
+      "dedicated_domains": [
+        "telegram.org",
+        "t.me",
+        "telegram.me",
+        "telesco.pe",
+        "telegra.ph",
+        "cdn-telegram.org"
+      ],
+      "voip_subdomains": [],
+      "supporting_ports": {
+        "udp": [],
+        "tcp": []
+      },
+      "ip_ranges": [],
+      "notes": "Telegram voice/video calls typically use dynamic UDP ports and P2P/relay reflectors after signaling over Telegram API servers."
+    },
+    "Google Meet": {
+      "dedicated_domains": [
+        "meet.google.com",
+        "meetings.googleapis.com",
+        "hangouts.googleapis.com"
+      ],
+      "voip_subdomains": [
+        "meet.google.com",
+        "meetings.googleapis.com"
+      ],
+      "supporting_ports": {
+        "udp": [3478, 19302, 19303, 19304, 19305, 19306, 19307, 19308, 19309],
+        "tcp": []
+      },
+      "ip_ranges": [],
+      "notes": "Google Workspace Meet firewall documentation lists meet.google.com, meetings.googleapis.com, hangouts.googleapis.com, and UDP 3478 / 19302-19309. Shared Google domains (clients*.google.com, gstatic.com, googleusercontent.com, stun.l.google.com) are intentionally treated as shared infrastructure."
+    }
+  },
+  "shared_infrastructure_domains": [
+    {
+      "domain": "fbcdn.net",
+      "owner": "Meta",
+      "possible_applications": ["WhatsApp", "Instagram", "Facebook"],
+      "notes": "Shared Meta CDN infrastructure; does not uniquely identify a single application."
+    },
+    {
+      "domain": "facebook.com",
+      "owner": "Meta",
+      "possible_applications": ["WhatsApp", "Instagram", "Facebook"],
+      "notes": "Shared Meta domain; does not uniquely identify WhatsApp or Instagram."
+    },
+    {
+      "domain": "googleapis.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Other Google services"],
+      "notes": "Shared Google API domain; only meetings.googleapis.com and hangouts.googleapis.com are treated as Meet-specific."
+    },
+    {
+      "domain": "gstatic.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Other Google services"],
+      "notes": "Shared Google static asset domain."
+    },
+    {
+      "domain": "googleusercontent.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Other Google services"],
+      "notes": "Shared Google user content CDN domain."
+    },
+    {
+      "domain": "clients2.google.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Chrome", "Other Google services"],
+      "notes": "Shared Google client endpoint."
+    },
+    {
+      "domain": "clients4.google.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Chrome", "Other Google services"],
+      "notes": "Shared Google client endpoint."
+    },
+    {
+      "domain": "clients6.google.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Other Google services"],
+      "notes": "Shared Google client endpoint."
+    },
+    {
+      "domain": "stun.l.google.com",
+      "owner": "Google",
+      "possible_applications": ["Google Meet", "Third-party WebRTC apps"],
+      "notes": "Public STUN server widely used by many non-Google WebRTC applications."
+    },
+    {
+      "domain": "cloudflare.com",
+      "owner": "Cloudflare",
+      "possible_applications": ["Multiple services"],
+      "notes": "Shared CDN/edge infrastructure."
+    },
+    {
+      "domain": "amazonaws.com",
+      "owner": "AWS",
+      "possible_applications": ["Multiple services"],
+      "notes": "Shared cloud hosting infrastructure."
+    }
+  ],
+  "generic_voip_ports": {
+    "udp": [3478, 5349, 5060],
+    "tcp": [3478, 5349, 5060, 5061]
+  }
+}

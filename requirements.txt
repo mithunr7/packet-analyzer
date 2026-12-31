@@ -1,0 +1,9 @@
+# Core packet capture & analysis relies on Python 3.11+ standard library
+# plus external Wireshark/TShark and Npcap installations on Windows.
+#
+# Testing & synthetic PCAP generation:
+scapy>=2.5.0
+pytest>=8.0.0
+
+# Optional minimal dashboard frontend:
+streamlit>=1.37.0

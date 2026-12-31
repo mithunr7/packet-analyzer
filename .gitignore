@@ -1,0 +1,24 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments & local env
+.venv/
+venv/
+env/
+.env
+
+# Live capture outputs (may contain personal IP addresses and interface GUIDs)
+output/*.json
+output/*.csv
+output/*.pcap
+output/*.pcapng
+!output/.gitkeep
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
